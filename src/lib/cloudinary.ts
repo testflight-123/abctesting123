@@ -1,5 +1,5 @@
 const CLOUDINARY_CLOUD_NAME = "derhhsydm";
-const CLOUDINARY_UPLOAD_PRESET = "ml_default"; // You'll need to create an unsigned upload preset in Cloudinary
+const CLOUDINARY_UPLOAD_PRESET = "thispresetunsigned";
 
 export interface CloudinaryImage {
   public_id: string;
