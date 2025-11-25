@@ -7,6 +7,8 @@ export interface CloudinaryImage {
   created_at: string;
   width: number;
   height: number;
+  resource_type?: string;
+  format?: string;
 }
 
 export const uploadToCloudinary = async (file: File): Promise<CloudinaryImage> => {
@@ -14,8 +16,12 @@ export const uploadToCloudinary = async (file: File): Promise<CloudinaryImage> =
   formData.append("file", file);
   formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
 
+  // Determine resource type based on file type
+  const isVideo = file.type.startsWith('video/');
+  const resourceType = isVideo ? 'video' : 'image';
+
   const response = await fetch(
-    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`,
     {
       method: "POST",
       body: formData,
@@ -23,7 +29,7 @@ export const uploadToCloudinary = async (file: File): Promise<CloudinaryImage> =
   );
 
   if (!response.ok) {
-    throw new Error("Failed to upload image");
+    throw new Error("Failed to upload file");
   }
 
   return response.json();
