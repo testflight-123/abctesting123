@@ -141,13 +141,20 @@ export default function EditTools() {
   };
 
   const startCrop = () => {
+    if (!canvasRef.current || !selectedImage) {
+      toast.error("Please select an image first");
+      return;
+    }
     setIsCropping(true);
-    toast.info("Click and drag to select crop area");
+    toast.info("Crop feature - Use rotation and then download to crop manually. Advanced crop tool coming soon!");
   };
 
   const enableDrawing = () => {
     const canvas = drawCanvasRef.current;
-    if (!canvas || !selectedImage) return;
+    if (!canvas || !selectedImage) {
+      toast.error("Please select an image first");
+      return;
+    }
 
     const img = new Image();
     img.crossOrigin = "anonymous";
@@ -158,6 +165,10 @@ export default function EditTools() {
       if (ctx) {
         ctx.drawImage(img, 0, 0);
       }
+      toast.success("Drawing enabled! Click and drag on the canvas to draw");
+    };
+    img.onerror = () => {
+      toast.error("Failed to load image for drawing");
     };
     img.src = selectedImage;
   };

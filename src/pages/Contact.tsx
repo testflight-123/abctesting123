@@ -2,7 +2,7 @@ import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail } from "lucide-react";
 import { toast } from "sonner";
 import { useState } from "react";
 
@@ -24,91 +24,112 @@ export default function Contact() {
       <div className="container mx-auto px-4 py-12 animate-in fade-in duration-300">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-5xl font-bold text-primary mb-6 transition-all duration-300">
-            Contact Us
+            Get in Touch
           </h1>
           
           <div className="grid md:grid-cols-2 gap-8">
             <div className="space-y-6">
-              <p className="text-lg text-muted-foreground">
-                Have questions or feedback? We'd love to hear from you. 
-                Fill out the form and we'll get back to you as soon as possible.
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Have questions, suggestions, or just want to say hello? We're all ears! Whether you're 
+                experiencing technical issues, have feature requests, or simply want to share your 
+                AetherGallery creations with us, we'd love to hear from you.
               </p>
 
-              <div className="space-y-4">
-                <div className="flex items-start gap-4 p-4 bg-card border border-border rounded-lg transition-all duration-300 hover:shadow-md">
-                  <Mail className="w-6 h-6 text-primary mt-1" />
-                  <div>
-                    <h3 className="font-semibold text-foreground">Email</h3>
-                    <p className="text-muted-foreground">contact@aethergallery.com</p>
-                  </div>
-                </div>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Drop us a message using the form, and our team will get back to you as soon as possible. 
+                We typically respond within 24 hours on business days. Your feedback helps us make 
+                AetherGallery better for everyone!
+              </p>
 
-                <div className="flex items-start gap-4 p-4 bg-card border border-border rounded-lg transition-all duration-300 hover:shadow-md">
-                  <Phone className="w-6 h-6 text-primary mt-1" />
+              <div className="space-y-4 pt-4">
+                <div className="flex items-start gap-4 p-6 bg-card border border-border rounded-lg transition-all duration-300 hover:shadow-md hover:scale-[1.02]">
+                  <Mail className="w-6 h-6 text-primary mt-1 flex-shrink-0" />
                   <div>
-                    <h3 className="font-semibold text-foreground">Phone</h3>
-                    <p className="text-muted-foreground">+1 (555) 123-4567</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4 p-4 bg-card border border-border rounded-lg transition-all duration-300 hover:shadow-md">
-                  <MapPin className="w-6 h-6 text-primary mt-1" />
-                  <div>
-                    <h3 className="font-semibold text-foreground">Location</h3>
-                    <p className="text-muted-foreground">San Francisco, CA 94102</p>
+                    <h3 className="font-semibold text-foreground mb-1">Email Us</h3>
+                    <a 
+                      href="mailto:support.aethergallery@gmail.com"
+                      className="text-primary hover:underline break-all"
+                    >
+                      support.aethergallery@gmail.com
+                    </a>
+                    <p className="text-sm text-muted-foreground mt-2">
+                      Direct support for all your queries
+                    </p>
                   </div>
                 </div>
               </div>
+
+              <div className="bg-muted/50 border border-border rounded-lg p-6 mt-6">
+                <h3 className="font-semibold text-foreground mb-2 flex items-center gap-2">
+                  <span className="text-2xl">⚡</span>
+                  Quick Response Guaranteed
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  Our dedicated support team is committed to providing prompt assistance. 
+                  Most inquiries are answered within a few hours during business hours.
+                </p>
+              </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5 bg-card border border-border rounded-lg p-8 shadow-lg">
+              <div className="mb-6">
+                <h2 className="text-2xl font-semibold text-foreground mb-2">Send us a Message</h2>
+                <p className="text-sm text-muted-foreground">
+                  Fill out the form below and we'll reach back to you ASAP!
+                </p>
+              </div>
+
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Name
+                  Your Name *
                 </label>
                 <Input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
+                  placeholder="John Doe"
                   required
-                  className="transition-all duration-200"
+                  className="transition-all duration-200 focus:scale-[1.01]"
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Email
+                  Email Address *
                 </label>
                 <Input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your.email@example.com"
+                  placeholder="john@example.com"
                   required
-                  className="transition-all duration-200"
+                  className="transition-all duration-200 focus:scale-[1.01]"
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Message
+                  Your Message *
                 </label>
                 <Textarea
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell us what's on your mind..."
+                  placeholder="Tell us what's on your mind... We're here to help!"
                   required
                   rows={6}
-                  className="transition-all duration-200"
+                  className="transition-all duration-200 focus:scale-[1.01] resize-none"
                 />
               </div>
 
               <Button 
                 type="submit" 
-                className="w-full transition-all duration-300 hover:scale-[1.02]"
+                className="w-full transition-all duration-300 hover:scale-[1.02] text-base py-6"
               >
                 Send Message
               </Button>
+
+              <p className="text-xs text-center text-muted-foreground mt-4">
+                * Required fields. We respect your privacy and never share your information.
+              </p>
             </form>
           </div>
         </div>
