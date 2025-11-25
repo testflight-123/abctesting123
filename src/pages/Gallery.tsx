@@ -97,12 +97,21 @@ export default function Gallery() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredImages.map((image) => (
               <div key={image.public_id} className="group relative rounded-lg overflow-hidden bg-card border border-border">
-                <img
-                  src={image.secure_url}
-                  alt={image.public_id}
-                  className="w-full h-64 object-cover"
-                />
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                {image.resource_type === 'video' ? (
+                  <video
+                    src={image.secure_url}
+                    controls
+                    className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                ) : (
+                  <img
+                    src={image.secure_url}
+                    alt={image.public_id}
+                    loading="lazy"
+                    className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                )}
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center gap-2">
                   <Button
                     size="icon"
                     variant="secondary"

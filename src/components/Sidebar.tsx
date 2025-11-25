@@ -6,16 +6,11 @@ import { cn } from "@/lib/utils";
 
 const menuItems = [
   { icon: Home, label: "Home", path: "/" },
-  { icon: Search, label: "Search", path: "/search" },
+  { icon: Image, label: "Gallery", path: "/gallery" },
   { icon: FolderOpen, label: "Categories", path: "/categories" },
   { icon: Upload, label: "Upload", path: "/upload" },
-  { icon: Image, label: "Preview Image", path: "/preview" },
   { icon: Paintbrush, label: "Editing Tools", path: "/edit" },
   { icon: Box, label: "View Image in 3D", path: "/3d-view" },
-  { icon: Sliders, label: "Color Grading", path: "/color-grading" },
-  { icon: Sparkles, label: "Basic Filters", path: "/filters" },
-  { icon: Music, label: "Convert Image (AI)", path: "/convert" },
-  { icon: Grid, label: "Collage Feature", path: "/collage" },
 ];
 
 export const Sidebar = () => {
@@ -35,10 +30,10 @@ export const Sidebar = () => {
               key={item.path}
               onClick={() => navigate(item.path)}
               className={cn(
-                "w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors mb-2",
+                "w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 mb-2",
                 isActive 
-                  ? "bg-sidebar-accent text-sidebar-primary" 
-                  : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-primary"
+                  ? "bg-sidebar-accent text-sidebar-primary scale-105" 
+                  : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-primary hover:scale-105"
               )}
             >
               <Icon className="w-5 h-5" />
@@ -49,12 +44,16 @@ export const Sidebar = () => {
       </div>
 
       <div className="p-4 border-t border-sidebar-border">
-        <div className="flex items-center justify-between px-4 py-3">
+        <div className="flex items-center justify-between px-4 py-3 rounded-lg transition-all duration-300 hover:bg-sidebar-accent/30">
           <span className="text-sm font-medium text-sidebar-foreground flex items-center gap-2">
-            <span className="text-lg">🌙</span>
-            Light Mode
+            <span className="text-lg transition-transform duration-300">{theme === "dark" ? "🌙" : "☀️"}</span>
+            {theme === "dark" ? "Dark Mode" : "Light Mode"}
           </span>
-          <Switch checked={theme === "dark"} onCheckedChange={toggleTheme} />
+          <Switch 
+            checked={theme === "dark"} 
+            onCheckedChange={toggleTheme}
+            className="transition-all duration-300"
+          />
         </div>
       </div>
     </aside>

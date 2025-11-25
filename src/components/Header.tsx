@@ -17,26 +17,26 @@ export const Header = () => {
         </div>
         
         <nav className="hidden md:flex items-center gap-6">
-          <button onClick={() => navigate("/")} className="text-foreground hover:text-primary transition-colors">
+          <button onClick={() => navigate("/")} className="text-foreground hover:text-primary transition-all duration-300 hover:scale-105">
             Home
           </button>
-          <button onClick={() => navigate("/gallery")} className="text-foreground hover:text-primary transition-colors">
+          <button onClick={() => navigate("/gallery")} className="text-foreground hover:text-primary transition-all duration-300 hover:scale-105">
             Gallery
           </button>
-          <button onClick={() => navigate("/about")} className="text-foreground hover:text-primary transition-colors">
+          <button onClick={() => navigate("/about")} className="text-foreground hover:text-primary transition-all duration-300 hover:scale-105">
             About
           </button>
-          <button onClick={() => navigate("/contact")} className="text-foreground hover:text-primary transition-colors">
+          <button onClick={() => navigate("/contact")} className="text-foreground hover:text-primary transition-all duration-300 hover:scale-105">
             Contact
           </button>
         </nav>
 
         {user ? (
-          <Button onClick={logout} variant="default">
+          <Button onClick={logout} variant="default" className="transition-all duration-300 hover:scale-105">
             Logout
           </Button>
         ) : (
-          <Button onClick={() => navigate("/auth")} variant="default">
+          <Button onClick={() => navigate("/auth")} variant="default" className="transition-all duration-300 hover:scale-105">
             Login
           </Button>
         )}

@@ -11,6 +11,9 @@ import Gallery from "./pages/Gallery";
 import Upload from "./pages/Upload";
 import EditTools from "./pages/EditTools";
 import ThreeDView from "./pages/ThreeDView";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+import Categories from "./pages/Categories";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +33,9 @@ const App = () => (
               <Route path="/upload" element={<Upload />} />
               <Route path="/edit" element={<EditTools />} />
               <Route path="/3d-view" element={<ThreeDView />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/categories" element={<Categories />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>
